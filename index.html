@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger Shot Los Santos | Damar Tıkayan Lezzet</title>
+
+    <!-- Google Fonts: Kalın başlıklar için Oswald, okunabilir metinler için Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome: Sosyal medya ve ikonlar için -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Konfigürasyonu: İstenilen renk paletini ve fontları tanımlıyoruz -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burger: {
+                            red: '#a80a0a',      /* Kan Kırmızısı */
+                            yellow: '#f0c400',   /* Hardal Sarısı */
+                            dark: '#1a1a1a',     /* Koyu Gri / Siyah */
+                            light: '#f5f5f5',    /* Kirli Beyaz */
+                            darker: '#111111'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Oswald"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Ekstra Özelleştirmeler ve Animasyonlar -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-heading {
+            font-family: 'Oswald', sans-serif;
+        }
+
+        /* Buton Hover Efekti */
+        .btn-hover {
+            transition: all 0.3s ease;
+        }
+
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Resim Yer Tutucu (Placeholder) Stili */
+        .placeholder-img {
+            background-color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            border: 2px dashed #f0c400;
+        }
+    </style>
+</head>
+
+<body class="bg-burger-dark text-burger-light selection:bg-burger-yellow selection:text-burger-dark">
+
+    <!-- HEADER / NAVİGASYON BÖLÜMÜ -->
+    <!-- Navigasyon barı sayfa kaydırıldığında üstte sabit kalır (sticky) -->
+    <header class="fixed w-full z-50 bg-burger-darker/90 backdrop-blur-md border-b-2 border-burger-red">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-3xl font-heading font-bold text-burger-yellow tracking-wider">
+                BURGER<span class="text-burger-red">SHOT</span>
+            </a>
+
+            <!-- Masaüstü Menü -->
+            <nav class="hidden md:flex space-x-8 font-heading text-lg">
+                <a href="#home" class="hover:text-burger-yellow transition-colors">Ana Sayfa</a>
+                <a href="#about" class="hover:text-burger-yellow transition-colors">Hakkımızda</a>
+                <a href="#menu" class="hover:text-burger-yellow transition-colors">Menü</a>
+                <a href="#career" class="hover:text-burger-yellow transition-colors">Kariyer</a>
+                <a href="#contact" class="hover:text-burger-yellow transition-colors">İletişim</a>
+            </nav>
+
+            <!-- Mobil Menü Butonu (Sadece mobilde görünür, işlevselliği JS ile sağlanabilir) -->
+            <button class="md:hidden text-burger-yellow text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO BÖLÜMÜ -->
+    <!-- Arka plan görselini style kısmından kendi oyun içi resminizle değiştirebilirsiniz -->
+    <section id="home" class="relative h-screen flex items-center justify-center pt-20"
+        style="background: linear-gradient(rgba(17, 17, 17, 0.7), rgba(26, 26, 26, 0.9)), url('images/hero_background.png') no-repeat center center/cover;">
+
+        <div class="text-center px-4 max-w-4xl z-10">
+            <h1 class="font-heading text-5xl md:text-7xl font-bold text-burger-light mb-4 drop-shadow-lg leading-tight">
+                BLEEDER BURGER İLE <br>
+                <span class="text-burger-red">DAMARLARINIZI ŞENLENDİRİN!</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 font-semibold italic">
+                Los Santos'un En Yağlı Burgeri. Kalp krizine hazır olun.
+            </p>
+            <a href="#menu"
+                class="btn-hover inline-block bg-burger-yellow text-burger-dark font-heading text-xl md:text-2xl font-bold py-4 px-10 rounded-sm shadow-xl">
+                MENÜYÜ İNCELE <i class="fas fa-chevron-right ml-2 text-sm"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- HAKKIMIZDA BÖLÜMÜ -->
+    <section id="about" class="py-24 bg-burger-light text-burger-dark relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <!-- Sol Taraf: Metin -->
+                <div class="md:w-1/2">
+                    <h2
+                        class="font-heading text-4xl md:text-5xl font-bold text-burger-red mb-6 uppercase tracking-wide">
+                        Ete Doyuran<br>Mükemmel Pişmanlık
+                    </h2>
+                    <p class="text-lg mb-4 text-gray-800 leading-relaxed">
+                        1980'lerden beri Los Santos'un kalbinde, kelimenin tam anlamıyla kalbinizi hedef alıyoruz.
+                        Burger Shot olarak inancımız basit: Eğer yemekten sonra nefes almakta zorlanmıyorsanız,
+                        yeterince doymamışsınız demektir.
+                    </p>
+                    <p class="text-lg mb-6 text-gray-800 leading-relaxed">
+                        Gıda denetmenlerini kapıdan kovduğumuz günden beri lezzetimizden hiçbir şey kaybetmedik. Gelin,
+                        kolesterol sınırlarını bizimle zorlayın. Unutmayın, mutlu bir yaşam kısa olabilir, ama çok
+                        lezzetlidir!
+                    </p>
+                    <div
+                        class="flex items-center space-x-4 border-l-4 border-burger-yellow pl-4 italic text-gray-600 font-medium">
+                        <p>"Hayatımda yediğim en iyi ve en son burgerdi." - İsimsiz Bir Müşteri</p>
+                    </div>
+                </div>
+                <!-- Sağ Taraf: Görsel (Oyun İçi Çalışan Ekran Görüntüsü Gelecek) -->
+                <div class="md:w-1/2 w-full">
+                    <div
+                        class="relative shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-300">
+                        <!-- Aşağıdaki img etiketinin src kısmını kendi oyun içi fotoğrafınızla (örn: calisanlar.jpg) değiştirin -->
+                        <img src="images/employees.png" alt="Burger Shot Ekibi"
+                            class="w-full h-[400px] object-cover border-4 border-burger-red">
+                        <!-- Süsleme Etiketi -->
+                        <div
+                            class="absolute -bottom-6 -right-6 bg-burger-yellow text-burger-dark font-heading font-bold py-2 px-6 shadow-lg text-xl transform -rotate-6 border-2 border-burger-dark">
+                            AYIN ÇALIŞANI
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENÜ BÖLÜMÜ -->
+    <section id="menu" class="py-24 bg-burger-dark relative">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-heading text-4xl md:text-6xl font-bold text-burger-yellow mb-4 uppercase">Menümüz</h2>
+                <p class="text-gray-400 text-lg">Damar tıkayan lezzetlerimizle tanışın. Yanında bol tuzlu patates
+                    önerilir.</p>
+            </div>
+
+            <!-- Menü Kartları Grid Yapısı -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+                <!-- Ürün 1 -->
+                <div
+                    class="bg-burger-darker rounded-lg overflow-hidden border border-gray-800 hover:border-burger-red transition-colors group">
+                    <!-- Ürün Görseli: src kısmını burger resmiyle değiştirin -->
+                    <div class="h-64 relative overflow-hidden">
+                        <img src="images/bleeder_burger.png" alt="The Bleeder"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div
+                            class="absolute top-4 right-4 bg-burger-red text-white font-heading text-xl font-bold py-1 px-4 rounded shadow">
+                            $180
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading text-2xl font-bold text-burger-light mb-2">The Bleeder</h3>
+                        <p class="text-gray-400 mb-6">Klasik Burger Shot deneyimi. Bol ketçaplı, kan ağlayan cinsten
+                            sulu bir köfte. İlk yardım çantası fiyata dahil değildir.</p>
+                        <button
+                            class="w-full bg-transparent border-2 border-burger-yellow text-burger-yellow font-heading font-bold py-2 hover:bg-burger-yellow hover:text-burger-dark transition-colors">
+                            SİPARİŞ VER
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ürün 2 -->
+                <div
+                    class="bg-burger-darker rounded-lg overflow-hidden border border-gray-800 hover:border-burger-red transition-colors group relative">
+                    <!-- Popüler Etiketi -->
+                    <div
+                        class="absolute top-4 left-0 bg-burger-yellow text-burger-dark font-heading font-bold text-sm py-1 px-3 z-10 uppercase tracking-wider">
+                        En Çok Satan</div>
+
+                    <!-- Ürün Görseli: src kısmını burger resmiyle değiştirin -->
+                    <div class="h-64 relative overflow-hidden">
+                        <img src="images/heart_stopper.png" alt="The Heart Stopper"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div
+                            class="absolute top-4 right-4 bg-burger-red text-white font-heading text-xl font-bold py-1 px-4 rounded shadow">
+                            $180
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading text-2xl font-bold text-burger-light mb-2">The Heart Stopper</h3>
+                        <p class="text-gray-400 mb-6">Dört katlı et, ekstra yağ ve bolca pişmanlık. Bu burgeri
+                            bitirdikten sonra sol kolunuzda bir uyuşma hissedebilirsiniz, panik yapmayın.</p>
+                        <button
+                            class="w-full bg-transparent border-2 border-burger-yellow text-burger-yellow font-heading font-bold py-2 hover:bg-burger-yellow hover:text-burger-dark transition-colors">
+                            SİPARİŞ VER
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ürün 3 -->
+                <div
+                    class="bg-burger-darker rounded-lg overflow-hidden border border-gray-800 hover:border-burger-red transition-colors group">
+                    <!-- Ürün Görseli: src kısmını burger/menü resmiyle değiştirin -->
+                    <div class="h-64 relative overflow-hidden">
+                        <img src="images/money_shot.png" alt="The Money Shot"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div
+                            class="absolute top-4 right-4 bg-burger-red text-white font-heading text-xl font-bold py-1 px-4 rounded shadow">
+                            $180
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading text-2xl font-bold text-burger-light mb-2">The Money Shot</h3>
+                        <p class="text-gray-400 mb-6">Özel peynir sosumuzla yıkanmış devasa bir menü. Banka hesabınızı
+                            sarsmaz ama midenizi kesinlikle sarsacak. Patates ve içecek dahil.</p>
+                        <button
+                            class="w-full bg-transparent border-2 border-burger-yellow text-burger-yellow font-heading font-bold py-2 hover:bg-burger-yellow hover:text-burger-dark transition-colors">
+                            SİPARİŞ VER
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- KARİYER / İŞE ALIM BÖLÜMÜ -->
+    <section id="career" class="py-20 relative bg-burger-red text-white">
+        <!-- Arka plana ince bir doku veya desen eklenebilir, şu an düz kırmızı renkli -->
+        <div class="container mx-auto px-4 text-center">
+            <i class="fas fa-hamburger text-6xl text-burger-yellow mb-6 drop-shadow-md"></i>
+            <h2
+                class="font-heading text-4xl md:text-5xl font-bold mb-4 uppercase tracking-wider text-burger-dark shadow-text">
+                Ekibe Katıl</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto font-medium">
+                Asgari ücretle, maksimum stres altında çalışmak ister misin? <br>
+                Patates kızartıcısı başında saatlerini harcayacak, sinirli Los Santos halkına hizmet edecek cesur
+                çalışanlar arıyoruz.
+            </p>
+
+            <div
+                class="bg-burger-darker/20 backdrop-blur-sm p-8 rounded-lg inline-block border-2 border-burger-yellow/50">
+                <h3 class="font-heading text-2xl text-burger-yellow mb-2">Avantajlar:</h3>
+                <ul class="text-left inline-block space-y-2 mb-8 text-gray-100">
+                    <li><i class="fas fa-check text-burger-yellow mr-2"></i> Üniforma olarak ter kokulu kağıt şapka</li>
+                    <li><i class="fas fa-check text-burger-yellow mr-2"></i> Kalan patatesleri eve götürme şansı (belki)
+                    </li>
+                    <li><i class="fas fa-check text-burger-yellow mr-2"></i> Şehirdeki en tehlikeli müşterilerle tanışma
+                        fırsatı</li>
+                </ul>
+                <br>
+                <!-- Sunucu Discord linkini href kısmına yapıştırın -->
+                <a href="https://discord.gg/sunucu-linki-buraya" target="_blank"
+                    class="btn-hover inline-block bg-burger-dark text-burger-yellow border-2 border-burger-dark font-heading text-xl font-bold py-3 px-8 shadow-xl hover:bg-burger-yellow hover:text-burger-dark hover:border-burger-dark transition-all">
+                    HEMEN BAŞVUR (DISCORD)
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / İLETİŞİM BÖLÜMÜ -->
+    <footer id="contact" class="bg-burger-darker border-t border-gray-800 pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+                <!-- Sol Kolon: Marka -->
+                <div>
+                    <a href="#"
+                        class="text-3xl font-heading font-bold text-burger-yellow tracking-wider inline-block mb-4">
+                        BURGER<span class="text-burger-red">SHOT</span>
+                    </a>
+                    <p class="text-gray-400 text-sm mb-4">
+                        Los Santos'un 1 numaralı damar tıkayıcı zinciri. Sağlık sorunlarınızdan biz sorumlu değiliz.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-burger-yellow hover:bg-burger-red hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-burger-yellow hover:bg-burger-red hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-burger-yellow hover:bg-burger-red hover:text-white transition-colors">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Orta Kolon: Adres -->
+                <div>
+                    <h4 class="font-heading text-xl text-white mb-4 uppercase">Şubemiz</h4>
+                    <ul class="text-gray-400 space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-burger-red"></i>
+                            <span>Del Perro Plaza, <br>Los Santos, San Andreas</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-burger-red"></i>
+                            <span>555-0199</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-burger-red"></i>
+                            <span>kalpkrizi@burgershot.ls</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Sağ Kolon: Hızlı Linkler -->
+                <div>
+                    <h4 class="font-heading text-xl text-white mb-4 uppercase">Hızlı Bağlantılar</h4>
+                    <ul class="text-gray-400 space-y-2">
+                        <li><a href="#home" class="hover:text-burger-yellow transition-colors">Ana Sayfa</a></li>
+                        <li><a href="#menu" class="hover:text-burger-yellow transition-colors">Menü (Riskleri Kabul
+                                Ediyorum)</a></li>
+                        <li><a href="#career" class="hover:text-burger-yellow transition-colors">İşe Alım Formu</a></li>
+                        <li><a href="#" class="hover:text-burger-yellow transition-colors">Sıkça Sorulan Sorular</a>
+                        </li>
+                        <li><a href="#" class="hover:text-burger-yellow transition-colors">Sağlık Feragatnamesi</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Alt Bilgi -->
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2026 Burger Shot Los Santos - Tüm hakları ve tıkanmış damarlar saklıdır.</p>
+                <p class="mt-2 text-xs opacity-50">Not: Bu site FiveM Roleplay amaçlı hazırlanmıştır. Gerçek bir şirket
+                    değildir.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobil Menü İçin Basit JS (Eğer mobil menüyü açıp kapamak isterseniz) -->
+    <script>
+        // Mobil menü etkileşimi için temel yapı
+        const mobileBtn = document.querySelector('button.md\\:hidden');
+        // İhtiyaç halinde buraya bir mobil menü container'ı eklenip toggle edilebilir.
+        mobileBtn.addEventListener('click', () => {
+            alert('Mobil menü açılış animasyonu buraya eklenebilir. Şu an aktif değil.');
+        });
+    </script>
+</body>
+
+</html>
